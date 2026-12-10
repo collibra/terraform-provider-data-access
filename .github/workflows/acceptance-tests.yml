@@ -64,9 +64,9 @@ jobs:
       - name: Acceptance tests
         env:
           TF_ACC: "1"
-          TF_VAR_collibra_user: ${{ secrets.COLLIBRA_USER }}
+          TF_VAR_collibra_user: ${{ vars.COLLIBRA_USER }}
           TF_VAR_collibra_secret: ${{ secrets.COLLIBRA_SECRET }}
-          TF_VAR_collibra_url: ${{ secrets.COLLIBRA_URL }}
+          TF_VAR_collibra_url: ${{ vars.COLLIBRA_URL }}
         run: >
           go run gotest.tools/gotestsum@latest --format github-actions
           --junitfile acceptance-test-results.xml
